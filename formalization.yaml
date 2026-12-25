@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Rogers-Shephard inequality for asymmetric L_p-zonoids"
+  description: >-
+    An asymmetric L_p-zonoid Z in n-dimensional space is a Hausdorff limit of Firey sums of finitely
+    many segments containing the origin. The formalization proves |Z +_p (-Z)| <= 2^n |Z| for
+    1 <= p < infinity, where +_p is the Firey sum, and determines the equality cases for
+    1 < p < infinity. It also proves that the orthogonal projection of the unit ball of l_q^m to an
+    n-dimensional subspace has at most 2^n times the volume of the projection of its part in the
+    nonnegative orthant, 1 <= q < infinity, with the equality cases for 1 < q < infinity. The two
+    inequalities are Conjectures 1 and 2 of Fradelizi, Manui, Meyer and Ndiaye
+    (arXiv:2607.03582v1). The endpoint cases p = 1 and q = infinity, where equality always holds,
+    and the classical inequality for p = infinity are included.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.MG, math.PR]
+  msc2020: [52A40, 52A22, 52A21, 60D05]
+
+sources:
+  - title: "L_p-Rogers-Shephard type inequalities for L_p-zonoids and symmetric bodies"
+    authors:
+      - "Matthieu Fradelizi"
+      - "Auttawich Manui"
+      - "Mark Meyer"
+      - "Cheikh Saliou Ndiaye"
+    id: "arXiv:2607.03582v1"
+    type: paper
+    location: "https://arxiv.org/abs/2607.03582v1"
+    relationship: independently-proves
+    note: >-
+      LpZonoid.zonoid_ineq and LpZonoid.projection_ineq are the inequalities in Conjectures 1 and 2
+      of that paper, and LpZonoid.zonoid_eq_iff and LpZonoid.projection_eq_iff are their equality
+      cases for 1 < p, q < infinity. The known part: the paper proves the case p = 2 and further
+      special cases, and notes that p = 1 is elementary and that p = infinity is classical. The proof
+      for general p is presented in this formalization and in an unpublished, unrefereed manuscript
+      of the maintainer, not in that paper.
+    author_endorsement: not-contacted
+  - title: "Convex bodies associated with a given convex body"
+    authors:
+      - "C. A. Rogers"
+      - "G. C. Shephard"
+    id: "J. London Math. Soc. 33 (1958) 270-281"
+    type: paper
+    location: "J. London Math. Soc. 33 (1958) 270-281"
+    relationship: independently-proves
+    note: >-
+      LpZonoid.zonoid_infty_ineq is the classical inequality of that paper, quoted here from
+      arXiv:2607.03582v1. The original paper was not consulted. Its equality cases are not
+      formalized.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/KitaKen1/lp-rogers-shephard-conjectures-lean"
+    relationship: independent
+    note: >-
+      K. Kitamura, Lean proofs for the conjectures of arXiv:2607.03582 on bodies with a centre of
+      symmetry. According to its description it treats different statements of the same paper. Only
+      the description was consulted, and nothing from it is used.
+
+status:
+  scope: >-
+    The inequality for zonoids is proved for 1 <= p < infinity and, in the form of the classical
+    inequality for the convex hull of K and -K, for p = infinity. The equality cases are proved for
+    1 <= p < infinity. The inequality for projections is proved for 1 <= q <= infinity and its
+    equality cases for 1 < q <= infinity. Not formalized: the equality cases of the classical
+    inequality, that is, p = infinity and projections for q = 1; and the consequence for intrinsic
+    volumes stated in the manuscript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated mathematical argument and informal note"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Checks of the argument and the literature; the Lean development, including a different
+        argument for the equality cases of limits; preparation of the Challenge, Solution, and
+        metadata files
+  notes: >-
+    The proofs, the Lean code, and this documentation were produced primarily by AI systems at
+    the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    The space is the function space on a finite type with the dot product and Lebesgue measure.
+    Volumes take values in [0, infinity]. The Hausdorff distance is that of the sup norm, which gives
+    the same limits as the Euclidean norm. The degenerate equality case is stated as volume zero
+    instead of containment in a hyperplane; for convex sets these are equivalent. The case p = infinity
+    is stated for all compact convex sets containing the origin. The equality cases for projections
+    are stated with unit vectors, not with a partition of the coordinates. No mathematical divergence
+    from the informal statements is known.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system read the informal argument and compared it with the formal statements. No human
+    expert has reviewed the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: LpZonoid
+  statements:
+    - source: "Conjecture 1 of arXiv:2607.03582v1, inequality, 1 <= p < infinity"
+      lean: LpZonoid.zonoid_ineq
+      module: Solution
+      status: proved
+    - source: "Conjecture 1 of arXiv:2607.03582v1, equality cases, 1 < p < infinity"
+      lean: LpZonoid.zonoid_eq_iff
+      module: Solution
+      status: proved
+    - source: "The case p = 1 (elementary, known)"
+      lean: LpZonoid.zonoid_one
+      module: Solution
+      status: proved
+    - source: "The case p = infinity, inequality of Rogers and Shephard (known)"
+      lean: LpZonoid.zonoid_infty_ineq
+      module: Solution
+      status: proved
+    - source: "Conjecture 2 of arXiv:2607.03582v1, inequality, 1 <= q < infinity"
+      lean: LpZonoid.projection_ineq
+      module: Solution
+      status: proved
+    - source: "Conjecture 2 of arXiv:2607.03582v1, equality cases, 1 < q < infinity"
+      lean: LpZonoid.projection_eq_iff
+      module: Solution
+      status: proved
+    - source: "Projections of the cube, q = infinity (known)"
+      lean: LpZonoid.projection_infty
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."

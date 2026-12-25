@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LpZonoid.zonoid_ineq",
+    "LpZonoid.zonoid_eq_iff",
+    "LpZonoid.zonoid_one",
+    "LpZonoid.zonoid_infty_ineq",
+    "LpZonoid.projection_ineq",
+    "LpZonoid.projection_eq_iff",
+    "LpZonoid.projection_infty"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
